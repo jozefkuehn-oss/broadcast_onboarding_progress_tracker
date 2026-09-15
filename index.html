@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Team Member Onboarding — Love Church Broadcast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1a1a1a;
+    --charcoal-deep:#101010;
+    --panel:#212121;
+    --magenta:#e6007e;
+    --magenta-deep:#a30058;
+    --pink-tint:#fbe5f0;
+    --white:#ffffff;
+    --grey:#9a9a9a;
+    --grey-line:#333333;
+    --display: 'Archivo Black', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--charcoal);
+    color:var(--white);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:6vh 6vw 10vh;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--magenta); color:var(--white);}
+  button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible{
+    outline:2px solid var(--magenta);
+    outline-offset:2px;
+  }
+
+  .wrap{max-width:900px; margin:0 auto;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.18em;
+    color:var(--magenta); text-transform:uppercase; margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--display);
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    line-height:1.1;
+    margin-bottom:16px;
+    text-wrap:balance;
+  }
+  .sub{color:var(--grey); max-width:65ch; margin-bottom:44px; font-size:1.02rem;}
+
+  /* header fields */
+  .header-fields{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    background:var(--panel);
+    border:1px solid var(--grey-line);
+    border-radius:10px;
+    padding:28px;
+    margin-bottom:48px;
+  }
+  @media (max-width:640px){ .header-fields{grid-template-columns:1fr;} }
+  .field label{
+    display:block;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.1em;
+    color:var(--grey); text-transform:uppercase; margin-bottom:8px;
+  }
+  .field input, .field select{
+    width:100%;
+    background:var(--charcoal-deep);
+    border:1px solid var(--grey-line);
+    border-radius:6px;
+    color:var(--white);
+    font-family:var(--body);
+    font-size:0.98rem;
+    padding:10px 12px;
+  }
+  .field-hint{
+    font-size:0.78rem;
+    color:var(--grey);
+    margin-top:6px;
+    line-height:1.4;
+  }
+  .field select option{background:var(--charcoal-deep);}
+
+  /* phase cards */
+  .phase{
+    background:var(--panel);
+    border:1px solid var(--grey-line);
+    border-left:3px solid var(--grey-line);
+    border-radius:8px;
+    padding:24px 26px;
+    margin-bottom:20px;
+    transition:border-left-color 0.2s, background 0.2s;
+  }
+  .phase.done{border-left-color:var(--magenta); background:#241a20;}
+  .phase-top{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+    margin-bottom:14px;
+  }
+  .phase-name{display:flex; align-items:flex-start; gap:14px;}
+  .phase-num{
+    font-family:var(--mono); font-size:12px; color:var(--magenta);
+    padding-top:3px; min-width:22px;
+  }
+  .phase-title{font-family:var(--display); font-size:1.15rem; line-height:1.25;}
+  .phase-sub{color:var(--grey); font-size:0.88rem; margin-top:4px;}
+
+  .check-label{
+    display:flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.06em;
+    color:var(--grey); white-space:nowrap; cursor:pointer;
+    user-select:none;
+  }
+  .check-label input{width:16px; height:16px; accent-color:var(--magenta); cursor:pointer;}
+  .phase.done .check-label{color:var(--magenta);}
+
+  .phase-body{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-top:16px;
+  }
+  .pacing-row{
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .pacing-row .field-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
+    color:var(--grey); text-transform:uppercase;
+  }
+  .pacing-options{display:flex; gap:8px; flex-wrap:wrap;}
+  .pacing-pill{
+    font-family:var(--mono); font-size:11.5px;
+    border:1px solid var(--grey-line);
+    color:var(--grey);
+    padding:7px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all 0.15s;
+    background:none;
+  }
+  .pacing-pill.selected{border-color:var(--magenta); color:var(--magenta); background:rgba(230,0,126,0.08);}
+  .pacing-pill.selected.needs-time{border-color:#e8b800; color:#e8b800; background:rgba(232,184,0,0.08);}
+
+  textarea{
+    width:100%;
+    min-height:70px;
+    background:var(--charcoal-deep);
+    border:1px solid var(--grey-line);
+    border-radius:6px;
+    color:var(--white);
+    font-family:var(--body);
+    font-size:0.95rem;
+    padding:12px 14px;
+    resize:vertical;
+  }
+  textarea::placeholder{color:#666;}
+
+  .actions{
+    display:flex; gap:14px; margin-top:40px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em;
+    padding:14px 26px; border-radius:100px; cursor:pointer;
+    border:1px solid var(--grey-line);
+    background:none; color:var(--white);
+    transition:border-color 0.2s, background 0.2s;
+  }
+  .btn:hover{border-color:var(--magenta); background:rgba(230,0,126,0.08);}
+  .btn.primary{background:var(--magenta); border-color:var(--magenta); color:var(--white);}
+  .btn.primary:hover{background:var(--magenta-deep); border-color:var(--magenta-deep);}
+
+  .save-status{
+    margin-top:16px;
+    font-family:var(--mono); font-size:12px; letter-spacing:0.04em;
+    min-height:18px;
+  }
+  .save-status.ok{color:#3ddc84;}
+  .save-status.err{color:#ff6b6b;}
+  .save-status.pending{color:var(--grey);}
+
+  .overall{
+    margin-top:52px;
+    background:var(--panel);
+    border:1px solid var(--grey-line);
+    border-radius:10px;
+    padding:26px 28px;
+  }
+  .overall h3{font-family:var(--display); font-size:1.1rem; margin-bottom:12px;}
+
+  footer{
+    margin-top:56px; text-align:center;
+    font-family:var(--mono); font-size:11px; color:var(--grey); letter-spacing:0.1em;
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff; color:#1a1a1a; padding:0.4in;}
+    .actions{display:none;}
+    .field-hint{display:none;}
+    .header-fields{background:#fff; border:1px solid #ccc;}
+    .field input, .field select{background:#fff; border:1px solid #ccc; color:#1a1a1a;}
+    .phase{background:#fff; border:1px solid #ccc; break-inside:avoid;}
+    .phase.done{background:#fdeef6; border-left-color:var(--magenta);}
+    .overall{background:#fff; border:1px solid #ccc; break-inside:avoid;}
+    .overall h3{color:#1a1a1a;}
+    textarea{background:#fff; border:1px solid #ccc; color:#1a1a1a;}
+    .pacing-pill{color:#555;}
+    .pacing-pill.selected{border-color:var(--magenta); color:var(--magenta);}
+    .pacing-pill.selected.needs-time{border-color:#b38600; color:#8a6800;}
+    .eyebrow, .phase-num{color:var(--magenta);}
+    a[href]:after{content:"";}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow">Onboarding Tracker</div>
+  <h1>New Team Member Progress</h1>
+  <p class="sub">One record per person, usable for any track. Select the phase this person is currently in, log where they stand, and save — each save adds a dated entry, so the sheet builds a running history per person.</p>
+
+  <div class="header-fields">
+    <div class="field">
+      <label for="f-name">Name</label>
+      <input type="text" id="f-name" placeholder="New team member's name" list="name-list" autocomplete="off">
+      <datalist id="name-list"></datalist>
+      <div class="field-hint">Type it the same way every time (e.g. always "Jordan Smith," never "jordan smith" or "J. Smith") so entries group together correctly. Start typing to see names already on file.</div>
+    </div>
+    <div class="field">
+      <label for="f-track">Track</label>
+      <select id="f-track">
+        <option value="Camera Operators">Camera Operators</option>
+        <option value="Broadcast Audio">Broadcast Audio</option>
+        <option value="ProPresenter / Graphics Operator">ProPresenter / Graphics Operator</option>
+        <option value="Broadcast Producer">Broadcast Producer</option>
+        <option value="Technical/Video Director (TD)">Technical/Video Director (TD)</option>
+        <option value="Camera Engineer">Camera Engineer</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-mentor">Mentor / Lead</label>
+      <input type="text" id="f-mentor" placeholder="Who's guiding this person">
+    </div>
+    <div class="field">
+      <label for="f-date">Date of Eval</label>
+      <input type="date" id="f-date">
+    </div>
+    <div class="field" style="grid-column:1 / -1;">
+      <label for="f-phase">Which phase is this update for?</label>
+      <select id="f-phase"></select>
+    </div>
+  </div>
+
+  <div id="phase-panel"></div>
+
+  <div class="overall">
+    <h3>Overall Notes</h3>
+    <textarea id="overall-notes" placeholder="Big-picture read on this person's onboarding so far — anything that doesn't fit neatly into one phase."></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" onclick="saveToSheet()">Save Progress</button>
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <button class="btn" onclick="resetForm()">Clear Form</button>
+  </div>
+  <div id="save-status" class="save-status"></div>
+
+  <footer>LOVE CHURCH BROADCAST PRODUCTION &middot; NORTH OMAHA CAMPUS</footer>
+</div>
+
+<script>
+// Paste your deployed Google Apps Script Web App URL here (see setup instructions).
+const SHEET_WEB_APP_URL = "PASTE_YOUR_DEPLOYED_WEB_APP_URL_HERE";
+
+const phases = [
+  {
+    title: "Observe &amp; Explore",
+    sub: "Shadow the role in a real Encounter \u2014 no training yet, just seeing how it actually functions."
+  },
+  {
+    title: "Shared Foundation",
+    sub: "Our Mission \u2014 the shared terminology, comms discipline, and \u201cpart of it, not supporting it\u201d framing every role starts from."
+  },
+  {
+    title: null, part: 1, // filled dynamically with track name
+    sub: "Part 1: Foundations \u2014 the fundamentals workbook, live class, or self-paced video training."
+  },
+  {
+    title: null, part: 2, // filled dynamically with track name
+    sub: "Part 2: Context & Application \u2014 building on Foundations with judgment, flow, and real-world application."
+  },
+  {
+    title: "Hands-On Shadow",
+    sub: "Partnered with an experienced operator on the real gear during an actual Encounter."
+  },
+  {
+    title: "After-Encounter Review",
+    sub: "A conversation with the mentor after the Encounter \u2014 what went well, what to work on."
+  },
+  {
+    title: "Solo-Ready",
+    sub: "Running the role independently, week to week."
+  }
+];
+
+function trackLabel(track, part){
+  return part === 2 ? track + " Part 2: Context & Application" : track + " Part 1: Foundations";
+}
+
+function populatePhaseSelect(){
+  const sel = document.getElementById('f-phase');
+  const prevIndex = sel.selectedIndex > -1 ? sel.selectedIndex : 0;
+  const track = document.getElementById('f-track').value;
+  sel.innerHTML = '';
+  phases.forEach((p, i) => {
+    const title = p.title || trackLabel(track, p.part);
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `0${i+1} \u2014 ${title.replace(/&amp;/g, '&')}`;
+    sel.appendChild(opt);
+  });
+  sel.selectedIndex = prevIndex;
+}
+
+function renderPhasePanel(){
+  const track = document.getElementById('f-track').value;
+  const i = parseInt(document.getElementById('f-phase').value, 10);
+  const p = phases[i];
+  const title = p.title || trackLabel(track, p.part);
+  const container = document.getElementById('phase-panel');
+  container.innerHTML = `
+    <div class="phase" data-index="${i}">
+      <div class="phase-top">
+        <div class="phase-name">
+          <span class="phase-num">0${i+1}</span>
+          <div>
+            <div class="phase-title">${title}</div>
+            <div class="phase-sub">${p.sub}</div>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="phase-done-cb">
+          COMPLETED
+        </label>
+      </div>
+      <div class="phase-body">
+        <div class="pacing-row">
+          <span class="field-label">Recommendation</span>
+          <div class="pacing-options">
+            <button type="button" class="pacing-pill" data-val="moveon">Ready to move on</button>
+            <button type="button" class="pacing-pill" data-val="needstime">Needs more time</button>
+            <button type="button" class="pacing-pill" data-val="notstarted">Not started</button>
+          </div>
+        </div>
+        <textarea placeholder="Recommendations or comments for this phase..."></textarea>
+      </div>
+    </div>
+  `;
+  wireInteractions();
+}
+
+function wireInteractions(){
+  const phase = document.querySelector('.phase');
+  if (!phase) return;
+  const cb = phase.querySelector('.phase-done-cb');
+  cb.addEventListener('change', () => {
+    phase.classList.toggle('done', cb.checked);
+  });
+  phase.querySelectorAll('.pacing-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      phase.querySelectorAll('.pacing-pill').forEach(p => p.classList.remove('selected','needs-time'));
+      pill.classList.add('selected');
+      if (pill.dataset.val === 'needstime') pill.classList.add('needs-time');
+    });
+  });
+}
+
+document.getElementById('f-track').addEventListener('change', () => {
+  populatePhaseSelect();
+  renderPhasePanel();
+});
+document.getElementById('f-phase').addEventListener('change', renderPhasePanel);
+
+function gatherFormData(){
+  const phaseEl = document.querySelector('.phase');
+  const title = phaseEl.querySelector('.phase-title').textContent;
+  const completed = phaseEl.querySelector('.phase-done-cb').checked;
+  const selectedPill = phaseEl.querySelector('.pacing-pill.selected');
+  const pacing = selectedPill ? selectedPill.textContent.trim() : '';
+  const comments = phaseEl.querySelector('textarea').value;
+  return {
+    name: document.getElementById('f-name').value,
+    track: document.getElementById('f-track').value,
+    mentor: document.getElementById('f-mentor').value,
+    evalDate: document.getElementById('f-date').value,
+    overallNotes: document.getElementById('overall-notes').value,
+    phase: title,
+    completed: completed,
+    pacing: pacing,
+    comments: comments
+  };
+}
+
+function saveToSheet(){
+  const statusEl = document.getElementById('save-status');
+  if (SHEET_WEB_APP_URL.indexOf('PASTE_YOUR') === 0){
+    statusEl.textContent = 'Not connected yet \u2014 see setup instructions to link this form to a Google Sheet.';
+    statusEl.className = 'save-status err';
+    return;
+  }
+  const data = gatherFormData();
+  if (!data.name){
+    statusEl.textContent = 'Add a name before saving.';
+    statusEl.className = 'save-status err';
+    return;
+  }
+  statusEl.textContent = 'Saving\u2026';
+  statusEl.className = 'save-status pending';
+  fetch(SHEET_WEB_APP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(data)
+  }).then(() => {
+    statusEl.textContent = 'Saved \u2014 ' + new Date().toLocaleString() + '. This adds one dated entry to the sheet for this phase.';
+    statusEl.className = 'save-status ok';
+    loadNameList();
+  }).catch(() => {
+    statusEl.textContent = 'Couldn\u2019t reach the sheet \u2014 check your connection and the Web App URL.';
+    statusEl.className = 'save-status err';
+  });
+}
+
+function resetForm(){
+  if (!confirm('Clear all fields on this form? This cannot be undone.')) return;
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-mentor').value = '';
+  document.getElementById('f-date').value = todayISO();
+  document.getElementById('overall-notes').value = '';
+  document.getElementById('f-track').selectedIndex = 0;
+  document.getElementById('f-phase').selectedIndex = 0;
+  populatePhaseSelect();
+  renderPhasePanel();
+}
+
+function todayISO(){
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+document.getElementById('f-date').value = todayISO();
+populatePhaseSelect();
+renderPhasePanel();
+
+document.getElementById('f-name').addEventListener('blur', function(){
+  this.value = this.value.trim().replace(/\s+/g, ' ');
+});
+
+// Load existing names from the Sheet for autocomplete, via a plain GET request.
+// (Apps Script's GET endpoint generally allows cross-origin reads, unlike POST \u2014
+// autocomplete is a nice-to-have, so this fails silently if anything's not connected yet.)
+function loadNameList(){
+  if (SHEET_WEB_APP_URL.indexOf('PASTE_YOUR') === 0) return;
+  fetch(SHEET_WEB_APP_URL)
+    .then(r => r.json())
+    .then(names => {
+      const list = document.getElementById('name-list');
+      list.innerHTML = '';
+      names.forEach(n => {
+        const opt = document.createElement('option');
+        opt.value = n;
+        list.appendChild(opt);
+      });
+    })
+    .catch(() => { /* silently skip if unavailable */ });
+}
+loadNameList();
+</script>
+
+</body>
+</html>
